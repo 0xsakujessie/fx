@@ -13,7 +13,7 @@ const config: HardhatUserConfig = {
   solidity: {
     compilers: [
       {
-        version: "0.8.26",
+        version: "0.8.30",
         settings: {
           optimizer: {
             enabled: true,
@@ -25,7 +25,7 @@ const config: HardhatUserConfig = {
     ],
     overrides: {
       "contracts/core/PoolManager.sol": {
-        version: "0.8.26",
+        version: "0.8.30",
         settings: {
           optimizer: {
             enabled: true,
@@ -41,7 +41,7 @@ const config: HardhatUserConfig = {
       type: "http",
       url: process.env.MAINNET_RPC_URL || "https://rpc.ankr.com/eth",
       chainId: 1,
-      accounts: [process.env.PRIVATE_KEY_MAINNET!],
+      accounts: process.env.PRIVATE_KEY_MAINNET ? [process.env.PRIVATE_KEY_MAINNET] : ["0x0000000000000000000000000000000000000000000000000000000000000001"],
       ignition: {
         maxPriorityFeePerGas: ethers.parseUnits("0.01", "gwei"),
         maxFeePerGasLimit: ethers.parseUnits("100", "gwei"),
@@ -51,7 +51,7 @@ const config: HardhatUserConfig = {
       type: "http",
       url: process.env.HERMEZ_RPC_URL || "https://zkevm-rpc.com",
       chainId: 1101,
-      accounts: [process.env.PRIVATE_KEY_HERMEZ!],
+      accounts: process.env.PRIVATE_KEY_HERMEZ ? [process.env.PRIVATE_KEY_HERMEZ] : ["0x0000000000000000000000000000000000000000000000000000000000000001"],
     },
     sepolia: {
       type: "http",

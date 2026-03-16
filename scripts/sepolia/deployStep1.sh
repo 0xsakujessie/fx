@@ -8,6 +8,11 @@
 
 set -e
 
+# 加载环境变量
+set -a
+source "$(dirname "$0")/../../.env"
+set +a
+
 echo "=========================================="
 echo "f(x) Protocol Sepolia Deployment - Step 1"
 echo "=========================================="
